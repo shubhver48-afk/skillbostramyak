@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Critical Thinking & Communication Booster</title>
+
+    <link rel="stylesheet" href="project.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- ==========================================
+     PERSISTENT NAVIGATION BAR (CLEAN + FIXED)
+========================================== -->
+<nav class="navbar">
+    <div class="logo">SkillBoost</div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#challengeSelection">Scenarios</a></li>
+        <li><a href="#progress">Dashboard</a></li>
+        <li><a href="#statistics">Statistics</a></li>
+        <li><a href="#learningHub">Learning Hub</a></li>
+        <li><a href="#settings">Settings</a></li>
+        <li><a href="#creator">Creator</a></li>
+    </ul>
+</nav>
+
+
+<!-- ==========================================
+     HOME SECTION
+========================================== -->
+<section id="home" class="section parallax">
+
+    <h1 class="hero-title insane-hero" id="insaneHero">
+        <span>M</span><span>a</span><span>s</span><span>t</span><span>e</span><span>r</span>
+        <span> </span>
+        <span>C</span><span>o</span><span>m</span><span>m</span><span>u</span><span>n</span><span>i</span><span>c</span><span>a</span><span>t</span><span>i</span><span>o</span><span>n</span>,
+        <br>
+        <span>O</span><span>n</span><span>e</span>
+        <span> </span>
+        <span>C</span><span>h</span><span>o</span><span>i</span><span>c</span><span>e</span>
+        <span> </span>
+        <span>a</span><span>t</span><span> </span><span>a</span><span> </span><span>T</span><span>i</span><span>m</span><span>e</span>.
+    </h1>
+
+    <p class="hero-subtitle hero-animate-delay">
+        Boost critical thinking, emotional intelligence, and social skills through interactive real-world scenarios.
+    </p>
+
+    <div class="hero-btn-box">
+        <button class="hero-btn shine" onclick="scrollToChallenges()">Start Training</button>
+    </div>
+
+    <div class="neon-orb orb1"></div>
+    <div class="neon-orb orb2"></div>
+    <div class="neon-orb orb3"></div>
+
+    <!-- FEATURE CARDS -->
+    <div class="features-grid fade-in">
+        <div class="feature-card"><span class="icon">📘</span><h3>50+ Scenarios</h3><p>Real conversations</p></div>
+        <div class="feature-card"><span class="icon">📊</span><h3>Track Progress</h3><p>Level up</p></div>
+        <div class="feature-card"><span class="icon">⚡</span><h3>Instant Feedback</h3><p>Improve quickly</p></div>
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="preview-card fade-in">
+        <h3>Preview Scenario</h3>
+        <p class="preview-text">“Your teammate disagrees with your idea during a discussion. What do you do?”</p>
+
+        <div class="preview-options">
+            <div class="preview-option good">✓ Hear their perspective</div>
+            <div class="preview-option bad">✗ Insist your idea is better</div>
+            <div class="preview-option neutral">⚪ Stay silent</div>
+        </div>
+    </div>
+
+    <h2 style="margin-top:40px;">Why This Website?</h2>
+    <p>
+        Many people struggle with communication & tact.  
+        This platform teaches through **real-life scenarios**, not boring theory —  
+        practical, fast, gamified learning.
+    </p>
+
+</section>
+
+
+
+<!-- ==========================================
+     CHALLENGE SELECTION
+========================================== -->
+<section id="challengeSelection" class="challenge-select-card fade-in">
+
+    <h2>Select Your Challenge</h2>
+    <p>Each challenge contains 10 real-world communication questions.</p>
+
+    <div class="challenge-grid">
+        <script>
+            for (let i = 1; i <= 10; i++) {
+                document.write(`<button class='challenge-btn' onclick='startChallenge(${i})'>Challenge ${i}</button>`);
+            }
+        </script>
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     SCENARIO ENGINE (FULLY FIXED)
+========================================== -->
+<div id="scenarioCard" class="scenario-card fade-in" style="display:none;">
+
+    <div class="scenario-illustration">
+        <img id="scenarioImage" src="">
+    </div>
+
+    <div class="scenario-context">
+        <h2>Scenario Context</h2>
+        <p id="scenarioContextText">Select a challenge to begin.</p>
+
+        <div class="scenario-details">
+            <p><strong>Characters:</strong> <span id="scenarioCharacters">—</span></p>
+            <p><strong>Setting:</strong> <span id="scenarioSetting">—</span></p>
+        </div>
+    </div>
+
+    <div class="scenario-challenge">
+        <h3>The Challenge</h3>
+        <p id="scenarioQuestion">How would you respond?</p>
+    </div>
+
+    <!-- ==== FOUR OPTIONS (NO DUPLICATION) ==== -->
+    <div id="scenarioOptions" class="option-wrapper"></div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="scenario-actions">
+        <button class="btn" onclick="submitAnswer()">Submit Answer</button>
+        <button class="btn secondary" onclick="skipQuestion()">Skip</button>
+        <button class="btn hint-btn" onclick="showHint()">Hint</button>
+    </div>
+
+    <p id="hintBox" class="hint-box"></p>
+
+
+    <!-- ==========================================
+         FEEDBACK PANEL — FIXED VERSION
+    =========================================== -->
+    <div id="feedbackPanel" class="feedback-panel" style="display:none;">
+
+        <h2 id="feedbackTitle">Feedback</h2>
+        <p id="feedbackMessage"></p>
+
+        <div id="impactBox" class="impact-box"></div>
+        <div id="betterBox" class="better-box"></div>
+        <div id="criticalBox" class="critical-box"></div>
+        <div id="pointsBox" class="points-box"></div>
+
+        <button class="btn" onclick="nextAfterFeedback()">Next Scenario →</button>
+        <button class="btn secondary" style="margin-top:15px;" onclick="restartChallenges()">Back to Dashboard</button>
+    </div>
+
+</div>
+<!-- =========================
+     PROGRESS HUB (DASHBOARD)
+========================= -->
+<section id="progress" class="section">
+    <div class="glass-card fade-in">
+        <h1>Your Progress Hub</h1>
+        <p class="tagline">Track learning progress, achievements & experience growth.</p>
+
+        <h2>Skill Progress</h2>
+
+        <div class="skill-bar">
+            <label>Critical Thinking</label>
+            <div class="bar"><div id="critBar"></div></div>
+            <span id="critVal">0%</span>
+        </div>
+
+        <div class="skill-bar">
+            <label>Communication</label>
+            <div class="bar"><div id="commBar"></div></div>
+            <span id="commVal">0%</span>
+        </div>
+
+        <div class="skill-bar">
+            <label>Empathy</label>
+            <div class="bar"><div id="empBar"></div></div>
+            <span id="empVal">0%</span>
+        </div>
+
+        <h2 style="margin-top:30px;">Achievements</h2>
+
+        <div class="badge-box">
+            <div class="badge" id="badge-perfect">🏅 First Perfect Response</div>
+            <div class="badge" id="badge-10">🎖 10 Scenarios Completed</div>
+            <div class="badge" id="badge-empathy">💛 Empathy Master</div>
+        </div>
+
+        <h2 style="margin-top:30px;">Level Status</h2>
+        <p id="levelStatus">Current Level: <b>1</b></p>
+        <p id="unlockStatus">Next Level Unlock: <b>100 XP</b></p>
+
+        <h2 style="margin-top:30px;">Recent Activity</h2>
+        <ul id="recentList"></ul>
+
+        <button onclick="scrollToChallenges()" class="btn" style="margin-top:25px;">
+            Continue Training →
+        </button>
+
+    </div>
+</section>
+
+<!-- =========================
+     DETAILED STATISTICS PAGE
+========================= -->
+<section id="statistics" class="section">
+    <div class="glass-card fade-in">
+
+        <h1>Your Detailed Statistics</h1>
+        <p class="tagline">A deeper look into your growth, consistency, and communication skill mastery.</p>
+
+        <h2>Performance Graphs</h2>
+
+        <div class="chart-container">
+            <h3>Score Improvement Over Time</h3>
+            <canvas id="scoreLineChart"></canvas>
+        </div>
+
+        <div class="chart-container" style="margin-top:40px;">
+            <h3>Skill Comparison</h3>
+            <canvas id="skillBarChart"></canvas>
+        </div>
+
+        <h2 style="margin-top:50px;">Scenario History</h2>
+        <p>Your completed scenarios with correctness indicators.</p>
+
+        <ul id="scenarioHistory" class="history-list"></ul>
+
+        <h2 style="margin-top:40px;">Strengths & Weaknesses</h2>
+        <div class="strength-box">
+            <h3>Your Strengths</h3>
+            <ul id="strengthList"></ul>
+        </div>
+
+        <div class="weakness-box" style="margin-top:25px;">
+            <h3>Areas to Improve</h3>
+            <ul id="weaknessList"></ul>
+        </div>
+
+        <h2 style="margin-top:40px;">Time & Streak Stats</h2>
+
+        <div class="time-stats">
+            <p><strong>Total Time Spent:</strong> <span id="totalTime">0 min</span></p>
+            <p><strong>Average Time per Scenario:</strong> <span id="avgTime">0 sec</span></p>
+        </div>
+
+        <div class="streak-box">
+            <p><strong>Current Streak:</strong> <span id="streakCount">0</span> days in a row 🔥</p>
+        </div>
+
+        <button onclick="scrollToChallenges()" class="btn" style="margin-top:35px;">Back to Challenges →</button>
+    </div>
+</section>
+
+<!-- =========================
+      LEARNING HUB / TIPS
+========================= -->
+<section id="learningHub" class="section">
+    <div class="glass-card fade-in">
+        <h1>Learning Hub</h1>
+        <p class="tagline">Master communication concepts with bite-sized lessons.</p>
+
+        <h2>Communication Principles Library</h2>
+        <div class="principles-grid">
+
+            <div class="principle-card" onclick="togglePrinciple('listen')">
+                <h3>Active Listening</h3>
+                <p class="summary">Understand, reflect, respond — not just hear.</p>
+                <div id="principle-listen" class="principle-expand">
+                    <p><strong>What it means:</strong> Giving full attention, avoiding interruptions.</p>
+                    <p><strong>How to apply:</strong> Maintain eye contact, paraphrase, ask clarifying questions.</p>
+                </div>
+            </div>
+
+            <div class="principle-card" onclick="togglePrinciple('assertive')">
+                <h3>Assertiveness vs Aggression</h3>
+                <p class="summary">Confidence without disrespect.</p>
+                <div id="principle-assertive" class="principle-expand">
+                    <p><strong>Assertive:</strong> Clear, respectful expression.</p>
+                    <p><strong>Aggressive:</strong> Forceful, dismissive, hostile.</p>
+                </div>
+            </div>
+
+            <div class="principle-card" onclick="togglePrinciple('tone')">
+                <h3>Tone Management</h3>
+                <p class="summary">What you say matters — but <em>how</em> you say it matters more.</p>
+                <div id="principle-tone" class="principle-expand">
+                    <p>Calm tone builds trust. Harsh tone increases conflict.</p>
+                </div>
+            </div>
+
+            <div class="principle-card" onclick="togglePrinciple('empathy')">
+                <h3>Empathy in Action</h3>
+                <p class="summary">Understanding emotions strengthens relationships.</p>
+                <div id="principle-empathy" class="principle-expand">
+                    <p>Put yourself in their position, show concern, validate feelings.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="margin-top:30px;">Quick Tips</h2>
+        <div class="tips-grid">
+            <div class="tip-card">🔹 Pause 2 seconds before responding.</div>
+            <div class="tip-card">🔹 Ask clarifying questions.</div>
+            <div class="tip-card">🔹 Avoid “you always/never” statements.</div>
+            <div class="tip-card">🔹 Keep your tone calm & steady.</div>
+            <div class="tip-card">🔹 Use open body language.</div>
+            <div class="tip-card">🔹 Validate the other person’s feelings.</div>
+        </div>
+
+        <h2 style="margin-top:30px;">Video Tutorials</h2>
+        <div class="video-grid">
+            <div class="video-box">🎥 Video 1 Coming Soon</div>
+            <div class="video-box">🎥 Video 2 Coming Soon</div>
+            <div class="video-box">🎥 Video 3 Coming Soon</div>
+        </div>
+
+        <h2 style="margin-top:30px;">Glossary</h2>
+        <div class="glossary-grid">
+            <div class="glossary-card">
+                <h3>Empathy</h3>
+                <p>Understanding and sharing someone else’s feelings.</p>
+            </div>
+            <div class="glossary-card">
+                <h3>Tact</h3>
+                <p>Saying the right thing at the right time without hurting feelings.</p>
+            </div>
+            <div class="glossary-card">
+                <h3>Assertiveness</h3>
+                <p>Expressing yourself clearly while respecting others.</p>
+            </div>
+            <div class="glossary-card">
+                <h3>Active Listening</h3>
+                <p>Fully concentrating, understanding, and responding thoughtfully.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+        SETTINGS / PROFILE PAGE
+========================= -->
+<section id="settings" class="section">
+    <div class="glass-card fade-in">
+
+        <h1>Settings & Profile</h1>
+        <p class="tagline">Customize your experience and manage your training preferences.</p>
+
+        <h2>User Preferences</h2>
+        <div class="settings-grid">
+
+            <div class="settings-card">
+                <h3>Difficulty Level</h3>
+                <select id="difficultySelect" class="settings-select">
+                    <option value="easy">Easy 🟢</option>
+                    <option value="medium">Medium 🟡</option>
+                    <option value="hard">Hard 🔴</option>
+                </select>
+            </div>
+
+            <div class="settings-card">
+                <h3>Scenario Categories</h3>
+                <label><input type="checkbox" class="cat" value="conflict"> Conflict Resolution</label>
+                <label><input type="checkbox" class="cat" value="friendship"> Friendships</label>
+                <label><input type="checkbox" class="cat" value="professional"> Professional Communication</label>
+                <label><input type="checkbox" class="cat" value="empathy"> Empathy</label>
+            </div>
+
+            <div class="settings-card">
+                <h3>Feedback Detail Level</h3>
+                <select id="feedbackType" class="settings-select">
+                    <option value="brief">Brief</option>
+                    <option value="detailed">Detailed</option>
+                </select>
+            </div>
+        </div>
+
+        <h2 style="margin-top:20px;">Progress Management</h2>
+        <button class="btn danger-btn" onclick="confirmReset()">Reset All Progress</button>
+        <button class="btn" onclick="exportData()">Download Progress Report</button>
+
+        <h2 style="margin-top:20px;">About This Tool</h2>
+        <p>
+            SkillBoost helps people build communication, emotional intelligence, and critical thinking 
+            skills using real-world scenarios. The purpose is simple: learn by doing.
+        </p>
+
+        <h2 style="margin-top:20px;">Suggest a Scenario</h2>
+        <textarea id="scenarioSuggest" placeholder="Write your idea here..." class="suggest-box"></textarea>
+        <button class="btn" onclick="submitSuggestion()">Submit Suggestion</button>
+        <p id="suggestionMessage" class="suggestion-msg"></p>
+    </div>
+</section>
+
+<!-- =============== RESET CONFIRMATION MODAL =============== -->
+<div id="resetModal" class="reset-modal" aria-hidden="true">
+    <div class="reset-modal-content" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+        <h2 id="resetTitle">Are you sure?</h2>
+        <p>This will permanently erase all your progress.</p>
+
+        <button class="btn danger-btn" onclick="resetProgress()">Yes, Reset</button>
+        <button class="btn" onclick="closeResetModal()">Cancel</button>
+    </div>
+</div>
+
+<!-- ABOUT CREATOR -->
+<section id="creator" class="section">
+    <div class="glass-card fade-in">
+        <h1>About the Creator</h1>
+        <p>This project began in a college soft skills class where nearly everyone rated their communication skills low.</p>
+        <p>Created by <b>Ramyak Verma</b>, who believes learning communication should be fun, interactive, and scenario-based.</p>
+    </div>
+</section>
+
+<!-- FOOTER (optional) -->
+<footer style="text-align:center; padding:30px 10px; color:rgba(255,255,255,0.7);">
+    © <span id="year"></span> SkillBoost — Built by Ramyak Verma
+</footer>
+
+<!-- SMALL HELPER SCRIPTS -->
+<script>
+    // Fill year
+    document.getElementById("year").innerText = new Date().getFullYear();
+
+    // Smooth scrolling for nav links (already in your JS but good fallback)
+    document.querySelectorAll('.nav-links a').forEach(a=>{
+        a.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // Keyboard navigation accessibility: allow Enter to activate focused challenge button
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && document.activeElement && document.activeElement.classList.contains('challenge-btn')) {
+            document.activeElement.click();
+        }
+    });
+
+    // Small helper scroll functions used elsewhere
+    function scrollToChallenges() { document.getElementById("challengeSelection").scrollIntoView({ behavior: "smooth" }); }
+    function scrollToScenarios() { document.getElementById("scenarioCard").scrollIntoView({ behavior: "smooth" }); }
+    function scrollToProgress() { document.getElementById("progress").scrollIntoView({ behavior: "smooth" }); }
+    function scrollToStatistics() { document.getElementById("statistics").scrollIntoView({ behavior: "smooth" }); }
+    function scrollToLearning() { document.getElementById("learningHub").scrollIntoView({ behavior: "smooth" }); }
+    function scrollToSettings() { document.getElementById("settings").scrollIntoView({ behavior: "smooth" }); }
+</script>
+
+<!-- MAIN APP JS -->
+<script src="project.js"></script>
+</body>
+</html>
